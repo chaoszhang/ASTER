@@ -278,13 +278,14 @@ struct Quadrupartition{
 			Node::Topology& U = ((T == 0) ? u.T_ab_cd : (T == 1) ? u.T_ac_bd : u.T_ad_bc);
 			Node::Topology& V = ((T == 0) ? v.T_ab_cd : (T == 1) ? v.T_ac_bd : v.T_ad_bc);
 			Node::Topology& W = ((T == 0) ? w.T_ab_cd : (T == 1) ? w.T_ac_bd : w.T_ad_bc);
-			score_t up = u.aa, vp = v.aa;
-			score_t uq = ((T == 0) ? u.bb : (T == 1) ? u.cc : u.dd);
-			score_t ur = ((T == 0) ? u.cc : (T == 1) ? u.bb : u.bb);
-			score_t us = ((T == 0) ? u.dd : (T == 1) ? u.dd : u.cc);
-			score_t vq = ((T == 0) ? v.bb : (T == 1) ? v.cc : v.dd);
-			score_t vr = ((T == 0) ? v.cc : (T == 1) ? v.bb : v.bb);
-			score_t vs = ((T == 0) ? v.dd : (T == 1) ? v.dd : v.cc);
+			// Duplication averages give fractional masses, even for a single species.
+			length_t up = u.aa, vp = v.aa;
+			length_t uq = ((T == 0) ? u.bb : (T == 1) ? u.cc : u.dd);
+			length_t ur = ((T == 0) ? u.cc : (T == 1) ? u.bb : u.bb);
+			length_t us = ((T == 0) ? u.dd : (T == 1) ? u.dd : u.cc);
+			length_t vq = ((T == 0) ? v.bb : (T == 1) ? v.cc : v.dd);
+			length_t vr = ((T == 0) ? v.cc : (T == 1) ? v.bb : v.bb);
+			length_t vs = ((T == 0) ? v.dd : (T == 1) ? v.dd : v.cc);
 			length_t uP = u.A, vP = v.A;
 			length_t uQ = ((T == 0) ? u.B : (T == 1) ? u.C : u.D);
 			length_t uR = ((T == 0) ? u.C : (T == 1) ? u.B : u.B);
@@ -401,7 +402,7 @@ struct Quadrupartition{
 			}
 
 			{
-				score_t wp = up + vp, wq = uq + vq, wr = ur + vr, ws = us + vs;
+				length_t wp = up + vp, wq = uq + vq, wr = ur + vr, ws = us + vs;
 
 				if (wp < 1e-8) wp = 0;
 				if (wq < 1e-8) wq = 0;
