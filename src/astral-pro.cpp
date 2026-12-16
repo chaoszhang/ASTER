@@ -378,7 +378,8 @@ long long parse(unordered_map<long long, string> &leafname, unordered_map<long l
 		pos++;
 		cur = parse(leafname, children, edgelength);
 		while (TEXT[pos] != ',') pos++;
-		vector<long long> lst, plst;
+		vector<long long> lst;
+		long long rootJoin = -1;
 		lst.push_back(cur);
 		while (TEXT[pos] != ')'){
 			pos++;
@@ -391,12 +392,18 @@ long long parse(unordered_map<long long, string> &leafname, unordered_map<long l
 			else children[left] = children[temp];
 			edgelength[left] = edgelength[temp];
 			children[temp] = make_tuple<long long, long long, bool>((long long) left, (long long) right, true);
-			plst.push_back(temp);
+			// With three root children the unrooted vertex is binary.
+			// Splitting cur moves the first join to left. Otherwise the
+			// new join at temp survives suppression of the Newick root.
+			if (isRoot && lst.size() == 3) rootJoin = (temp == cur) ? left : temp;
 			lst.push_back(left);
 			lst.push_back(right);
 		}
-		if ( (lst.size() == 5 && isRoot) || lst.size() == 3){
-			for (long long temp: plst) get<2>(children[temp]) = false;
+		if (lst.size() == 3 || (isRoot && lst.size() == 5))
+			get<2>(children[cur]) = false;
+		if (isRoot && lst.size() == 5){
+			get<2>(children[rootJoin]) = false;
+			edgelength[rootJoin] = 0;
 		}
 		while (TEXT[pos] != ')') pos++;
 		pos++;
